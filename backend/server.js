@@ -3,6 +3,7 @@ import helmet from "helmet";
 import morgan from "morgan";
 import cors from "cors";
 import dotenv from "dotenv";
+import productRoutes from "./routes/productRoutes.js";
 
 dotenv.config();
 
@@ -14,9 +15,7 @@ app.use(cors());
 app.use(helmet()); // security middleware - sets various http headers
 app.use(morgan("dev")); // logs the req
 
-app.get("/test", (req, res) =>{
-    res.send("hello from test route");
-})
+app.use("/api/products", productRoutes);
 
 app.listen(PORT, () => {
     console.log("server runnning on PORT " + PORT);
